@@ -230,6 +230,14 @@ def test_rsolve_raises():
     raises(ValueError, lambda: rsolve(y(n) + y(n + 1) + 2**n + cos(n), y(n)))
 
 
+def test_issue_11063():
+    t, u = symbols('t u')
+    raises(ValueError, lambda: rsolve(y(n+1, t) - y(n, 2*t), y(n,t)))
+    raises(ValueError, lambda: rsolve(y(n+1, t, u) - y(n, t+1, u*t), y(n,t,u)))
+    raises(ValueError, lambda: rsolve(y(n+1, t) - 2*y(n, t), y(n,t), {y(0,u):t}))
+    assert rsolve(y(n+1, t) - 2*y(n, t), y(n,t), {y(0,t):t}) == 2**n*t
+
+
 def test_issue_6844():
     f = y(n + 2) - y(n + 1) + y(n)/4
     assert rsolve(f, y(n)) == 2**(-n + 1)*C1*n + S.Half**n*C0

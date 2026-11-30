@@ -748,7 +748,8 @@ def rsolve(f, y, init=None):
             i_part.append(coeff)
             continue
         for h in dep:
-            if h.is_Function and h.func == y.func:
+            if (h.is_Function and h.func == y.func
+                    and h.args[1:] == y.args[1:]):
                 result = h.args[0].match(n + k)
                 if result is not None:
                     h_part[int(result[k])].append(coeff)
@@ -826,7 +827,8 @@ def rsolve(f, y, init=None):
             try:
                 i = int(k)
             except TypeError:
-                if k.is_Function and k.func == y.func:
+                if (k.is_Function and k.func == y.func
+                        and k.args[1:] == y.args[1:]):
                     i = int(k.args[0])
                 else:
                     raise ValueError("Integer or term expected, got '%s'" % k)
